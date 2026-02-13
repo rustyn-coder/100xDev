@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Quiz App</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 600px;
+                margin: 40px auto;
+                padding: 0 20px;
+            }
+            #quiz-container {
+                display: none;
+            }
+            #result {
+                display: none;
+            }
+            #question {
+                font-size: 1.2em;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+            #options div {
+                padding: 10px 15px;
+                margin: 8px 0;
+                border: 2px solid #333;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: background-color 0.2s;
+            }
+            #options div:hover {
+                background-color: #e0e0e0;
+            }
+            #options div.correct {
+                background-color: #4caf50;
+                color: white;
+                border-color: #388e3c;
+            }
+            #options div.wrong {
+                background-color: #f44336;
+                color: white;
+                border-color: #d32f2f;
+            }
+            #options div.disabled {
+                pointer-events: none;
+            }
+            #next-btn {
+                display: none;
+                margin-top: 15px;
+                padding: 10px 25px;
+                font-size: 1em;
+                cursor: pointer;
+                background-color: #2196f3;
+                color: white;
+                border: none;
+                border-radius: 5px;
+            }
+            #next-btn:hover {
+                background-color: #1976d2;
+            }
+            #result {
+                text-align: center;
+            }
+            #result h2 {
+                margin-bottom: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="welcome">
+            <h1>Welcome to the Quiz App!</h1>
+            <p>Click the button below to start the quiz.</p>
+            <button id="start-quiz">Start Quiz</button>
+        </div>
+        <div id="quiz-container">
+            <div id="question"></div>
+            <div id="options">
+                <div id="option1"></div>
+                <div id="option2"></div>
+                <div id="option3"></div>
+                <div id="option4"></div>
+            </div>
+            <button id="next-btn">Next</button>
+        </div>
+        <div id="result">
+            <h2>Quiz Complete!</h2>
+            <p>Your score: <span id="score"></span></p>
+        </div>
+        <script src="data.js"></script>
+        <script>
+            let currentQuestionIndex = 0;
+            let score = 0;
+
+            const welcomeEl = document.getElementById("welcome");
+            const quizContainerEl = document.getElementById("quiz-container");
+            const questionEl = document.getElementById("question");
+            const option1El = document.getElementById("option1");
+            const option2El = document.getElementById("option2");
+            const option3El = document.getElementById("option3");
+            const option4El = document.getElementById("option4");
+            const nextBtn = document.getElementById("next-btn");
+            const resultEl = document.getElementById("result");
+            const scoreEl = document.getElementById("score");
+
+            const optionMap = {
+                option1: "a",
+                option2: "b",
+                option3: "c",
+                option4: "d",
+            };
+
+            const keyToOptionId = {
+                a: "option1",
+                b: "option2",
+                c: "option3",
+                d: "option4",
+            };
+
+            document
+                .getElementById("start-quiz")
+                .addEventListener("click", startQuiz);
+
+            function startQuiz() {
+                welcomeEl.style.display = "none";
+                quizContainerEl.style.display = "block";
+                currentQuestionIndex = 0;
+                score = 0;
+                loadQuestion();
+            }
+
+            function loadQuestion() {
+                const current = quizData[currentQuestionIndex];
+                questionEl.textContent = current.question;
+                option1El.textContent = current.a;
+                option2El.textContent = current.b;
+                option3El.textContent = current.c;
+                option4El.textContent = current.d;
+
+                // Reset option styles
+                const options = document.querySelectorAll("#options div");
+                options.forEach(function (opt) {
+                    opt.classList.remove("correct", "wrong", "disabled");
+                    opt.onclick = function () {
+                        checkAnswer(this);
+                    };
+                });
+
+                nextBtn.style.display = "none";
+            }
+
+            function checkAnswer(selectedDiv) {
+                const current = quizData[currentQuestionIndex];
+                const selectedKey = optionMap[selectedDiv.id];
+                const correctKey = current.correct;
+
+                // Disable all options
+                const options = document.querySelectorAll("#options div");
+                options.forEach(function (opt) {
+                    opt.classList.add("disabled");
+                    opt.onclick = null;
+                });
+
+                // Highlight correct answer
+                var correctOptionEl = document.getElementById(
+                    keyToOptionId[correctKey],
+                );
+                correctOptionEl.classList.add("correct");
+
+                // If wrong, highlight the selected as wrong
+                if (selectedKey === correctKey) {
+                    score++;
+                } else {
+                    selectedDiv.classList.add("wrong");
+                }
+
+                nextBtn.style.display = "inline-block";
+            }
+
+            nextBtn.addEventListener("click", function () {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    loadQuestion();
+                } else {
+                    quizContainerEl.style.display = "none";
+                    resultEl.style.display = "block";
+                    scoreEl.textContent = score + " / " + quizData.length;
+                }
+            });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Background Color Changer</title>
+        <style>
+            #container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .btn {
+                padding: 10px 20px;
+                margin: 10px;
+                border: 1px solid #ccc;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <div style="display: flex; justify-content: center">
+            <h1>Welcome to Background Color Changer</h1>
+        </div>
+
+        <div id="container">
+            <div onclick="changeColor('Red')" class="btn">Red</div>
+            <div onclick="changeColor('Blue')" class="btn">Blue</div>
+            <div onclick="changeColor('Green')" class="btn">Green</div>
+            <div onclick="changeColor('Yellow')" class="btn">Yellow</div>
+            <div onclick="changeColor('Purple')" class="btn">Purple</div>
+            <div onclick="changeColor('Orange')" class="btn">Orange</div>
+            <div onclick="changeColor('Pink')" class="btn">Pink</div>
+            <div onclick="changeColor('Default')" class="btn">Default</div>
+        </div>
+    </body>
+    <script>
+        function changeColor(colorValue) {
+            if (colorValue === "Default") {
+                document.body.style.background = "white";
+            } else {
+                document.body.style.background = colorValue;
+            }
+        }
+    </script>
+</html>
