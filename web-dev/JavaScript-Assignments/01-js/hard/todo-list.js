@@ -12,7 +12,33 @@
 */
 
 class Todo {
+  constructor() {
+    this.list = [];
+  }
 
+  add(todo) {
+    this.list.push(todo);
+  }
+
+  remove(indexOfTodo) {
+    if (indexOfTodo < 0 || indexOfTodo >= this.list.length) return;
+    this.list.splice(indexOfTodo, 1);
+  }
+
+  update(indexOfTodo, todo) {
+    if (indexOfTodo < 0 || indexOfTodo >= this.list.length) return;
+    this.list[indexOfTodo] = todo;
+  }
+  getAll() {
+    return this.list;
+  }
+  get(indexOfTodo) {
+    if (indexOfTodo < 0 || indexOfTodo >= this.list.length) return null;
+    return this.list[indexOfTodo];
+  }
+  clear() {
+    this.list = [];
+  }
 }
 
 module.exports = Todo;

@@ -9,7 +9,25 @@
 */
 
 function calculateTotalSpentByCategory(transactions) {
-    return [];
+  let ans = {};
+  for (let i = 0; i < transactions.length; i++) {
+    const { category, price } = transactions[i];
+    if (!ans[category]) {
+      ans[category] = price;
+    } else {
+      ans[category] += price;
+    }
+  }
+  const result = [];
+
+  for (const category in ans) {
+    result.push({
+      category: category,
+      totalSpent: ans[category],
+    });
+  }
+
+  return result;
 }
 
 module.exports = calculateTotalSpentByCategory;

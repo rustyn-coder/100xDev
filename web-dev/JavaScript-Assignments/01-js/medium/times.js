@@ -8,5 +8,13 @@ Hint - use Date class exposed in JS
 */
 
 function calculateTime(n) {
-    return 0.01;
+  const now = new Date();
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    sum += i;
+  }
+
+  const newNow = new Date();
+  return (newNow - now) / 1000;
 }
+console.log(calculateTime(10000000));

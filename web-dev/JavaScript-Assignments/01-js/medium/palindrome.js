@@ -7,7 +7,27 @@
 */
 
 function isPalindrome(str) {
-    return true;
+  str = str.toLowerCase();
+  let left = 0;
+  let right = str.length - 1;
+  while (left < right) {
+    let leftChar = str.charAt(left);
+    let rightChar = str.charAt(right);
+    if (!/^[a-zA-Z]$/.test(leftChar)) {
+      left++;
+      continue;
+    }
+    if (!/^[a-zA-Z]$/.test(rightChar)) {
+      right--;
+      continue;
+    } else if (leftChar == rightChar) {
+      left++;
+      right--;
+    } else {
+      return false;
+    }
+  }
+  return true;
 }
 
 module.exports = isPalindrome;
