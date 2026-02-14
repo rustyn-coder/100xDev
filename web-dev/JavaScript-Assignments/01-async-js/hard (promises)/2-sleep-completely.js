@@ -5,6 +5,15 @@
  */
 
 function sleep(milliseconds) {
+  now = new Date();
+  const p = new Promise((resolve) => {
+    console.log("before");
+    while (new Date() - now < milliseconds);
+  });
+  return p;
 }
+
+sleep(1000);
+console.log("after");
 
 module.exports = sleep;

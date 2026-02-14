@@ -6,19 +6,44 @@
  */
 
 function wait1(t) {
-
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, t);
+  });
 }
 
 function wait2(t) {
-
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, t);
+  });
 }
 
 function wait3(t) {
-
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve();
+    }, t);
+  });
 }
-
 function calculateTime(t1, t2, t3) {
-
+  now = new Date();
+  return wait1(t1)
+    .then(() => {
+      return wait2;
+    })
+    .then(() => {
+      return wait3;
+    })
+    .then(() => {
+      return new Date() - now;
+    });
 }
+
+calculateTime(1000, 2000, 3000).then((data) => {
+  console.log(data);
+});
 
 module.exports = calculateTime;
